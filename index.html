@@ -1,0 +1,600 @@
+<div class="b-wrapper" style="max-width: 800px; margin: 0 auto; padding: 0 0 15px 0; background-color: #040d08; color: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; box-sizing: border-box; width: 100%;">
+    
+    <style>
+        .b-wrapper *, .b-wrapper *::before, .b-wrapper *::after {
+            box-sizing: border-box !important;
+        }
+        /* Top Navigation Header Bar */
+        .b-nav-header {
+            background-color: #0d0d0d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 3px solid #00c853;
+            width: 100%;
+        }
+        .b-nav-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00c853;
+            font-style: italic;
+        }
+        .b-nav-logo span {
+            color: #ffffff;
+            margin-right: 2px;
+        }
+        .b-nav-icon {
+            background: linear-gradient(135deg, #00e676, #00c853);
+            width: 45px;
+            height: 24px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+        }
+        .b-nav-icon .b-line {
+            width: 18px;
+            height: 2px;
+            background-color: #000000;
+            border-radius: 1px;
+        }
+        /* Page Content Styles */
+        .b-page-content {
+            padding: 15px;
+            width: 100%;
+        }
+        .b-page-content h1 {
+            font-size: 28px;
+            color: #ffffff !important;
+            text-align: center !important;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .b-page-content h2, .b-page-content h3 {
+            font-size: 22px;
+            color: #ffffff !important;
+            text-align: center !important;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .b-btn-download {
+            background: linear-gradient(135deg, #00e676, #00c853);
+            color: #ffffff !important;
+            text-align: center;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            margin: 20px auto;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4);
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            max-width: 340px;
+        }
+        .b-logo-section {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .b-logo-text {
+            font-size: 38px;
+            font-weight: bold;
+            color: #00c853;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(0, 200, 83, 0.6);
+            margin-bottom: 15px;
+        }
+        .b-logo-text span {
+            color: #ffffff;
+        }
+        .b-heading-bar {
+            background: linear-gradient(90deg, #005e26, #00c853);
+            color: #ffffff !important;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 25px 0 15px 0;
+            text-align: center;
+            width: 100%;
+        }
+        /* Mobile Responsive Table Container */
+        .b-table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .b-table {
+            width: 100%;
+            background-color: #ffffff;
+            color: #333333;
+            border-collapse: collapse;
+            overflow: hidden;
+            font-size: 14px;
+        }
+        .b-table th, .b-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #dddddd;
+        }
+        .b-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .b-table td:first-child {
+            font-weight: bold;
+            background-color: #fafafa;
+            width: 45%;
+        }
+        /* Responsive Images Fix */
+        .b-screenshot {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            margin: 15px auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+        }
+        /* Grid Layout for Desktop and Stack for Mobile */
+        .b-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+            width: 100%;
+        }
+        @media(max-width: 600px) {
+            .b-grid {
+                grid-template-columns: 1fr;
+            }
+            .b-logo-text { font-size: 32px; }
+            .b-page-content h1 { font-size: 24px; }
+            .b-page-content h2, .b-page-content h3 { font-size: 18px; }
+        }
+        .b-card {
+            background-color: #0f2a1b;
+            border: 1px solid rgba(0, 200, 83, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .b-card h3 {
+            margin-top: 0 !important;
+            color: #00c853 !important;
+            font-size: 16px !important;
+        }
+        .b-explore-btn {
+            background-color: #00c853;
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .b-rating-box {
+            text-align: center;
+            background-color: #0b1f13;
+            padding: 20px 15px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 1px solid rgba(0, 200, 83, 0.1);
+            width: 100%;
+        }
+        .b-stars {
+            color: #ffca28;
+            font-size: 26px;
+            margin: 10px 0;
+        }
+        .b-footer {
+            background-color: #000000;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 12px;
+            color: #aaaaaa;
+            border-top: 2px solid #00c853;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        ol, ul {
+            padding-left: 20px;
+            font-size: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+
+    <div class="b-nav-header">
+        <div class="b-nav-logo"><span>Yaar</span>Win✦</div>
+        <div class="b-nav-icon">
+            <div class="b-line"></div>
+            <div class="b-line"></div>
+            <div class="b-line"></div>
+        </div>
+    </div>
+
+    <div class="b-page-content">
+        <h1>YaarWin Game</h1>
+        <p><strong>YaarWin Game is a secure online gaming platform</strong> where users can explore a variety of popular games such as Wingo, K3, 5D, Poker, Slots, and Aviator, and <strong>play to earn exciting real rewards through skill-based gameplay.</strong></p>
+
+        <a class="b-btn-download" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Yaar Win Game App</a>
+
+        <div class="b-logo-section">
+            <div class="b-logo-text"><span>Yaar</span>Win✦</div>
+            <a href="https://yaarwin.app/#/register?invitationCode=14824427776" style="background:#00c853; color:#ffffff; padding:8px 18px; border-radius:20px; text-decoration:none; font-weight:bold; display:inline-block; font-size:14px;" target="_blank">Register Download</a>
+        </div>
+
+        <div class="b-table-container">
+            <table class="b-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>App Name</td><td>Yaar Win</td></tr>
+                    <tr><td>Latest Version</td><td>1.5</td></tr>
+                    <tr><td>Platform Type</td><td>Color Prediction, Jili, Limbo, and Aviator</td></tr>
+                    <tr><td>App Size</td><td>12MB</td></tr>
+                    <tr><td>YaarWin Official Website</td><td>yaarwin.game</td></tr>
+                    <tr><td>YaarWin Invite Code</td><td><strong>14824427776</strong></td></tr>
+                    <tr><td>Welcome Bonus</td><td>Up to ₹100</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="b-heading-bar">Why Choose Yaar Game?</div>
+        <p>YaarWin is a modern and fast-growing online gaming platform that offers a wide variety of prediction-based and interactive games such as Wingo, K3, 5D, Slots, Plinko, Limbo, and Aviator.</p>
+        
+        <img alt="Why Choose Yaar Win" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150795-1.jpg?w=527" />
+
+        <div class="b-heading-bar">How Yaar Win Platform Works</div>
+        <p>Getting started on Yaar Game is simple and quick. Follow these steps:</p>
+        <ol>
+            <li>Create your account using your mobile number.</li>
+            <li>Complete verification through OTP confirmation.</li>
+            <li>Add funds to your wallet securely.</li>
+            <li>Choose from popular games like Colour Prediction, WinGo, K3, 5D, Slots, Rummy, or Aviator.</li>
+            <li>Place your entry before each round begins.</li>
+            <li>Game results are generated automatically by the system.</li>
+            <li>Your winnings are credited instantly to your wallet.</li>
+            <li>Withdraw your earnings quickly after completing the required conditions.</li>
+        </ol>
+
+        <div class="b-heading-bar">How to Register on Yaar Win Club (Easy Steps)</div>
+        <p>Follow these details to successfully register your phone on the official page:</p>
+        
+        <img alt="How to Register" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150804-1.jpg?w=489" />
+
+        <ul>
+            <li>Visit the official Yaar Win registration page using your mobile or desktop browser.</li>
+            <li>Enter your active mobile number to begin the signup process.</li>
+            <li>Create a strong and secure password for your account.</li>
+            <li>Complete OTP verification sent to your registered mobile number.</li>
+            <li>Enter the referral or invite code <strong>14824427776</strong> to unlock bonus benefits.</li>
+            <li>Finish the registration and start exploring games on Yaar Win.</li>
+        </ul>
+
+        <div class="b-heading-bar">YaarWin Game Login – How to Sign In</div>
+        <p>Logging into YaarWin Game is quick and hassle-free. If you already have an account, follow these simple steps to access your dashboard:</p>
+        
+        <img alt="How to Signup" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150794-1.jpg?w=549" />
+
+        <div class="b-heading-bar">🕹️ Game Categories on YaarWin Game</div>
+        <div class="b-grid">
+            <div class="b-card">
+                <h3>Colour Prediction & Lottery Games</h3>
+                <p>Explore fast-result prediction and lottery-style games designed for users who enjoy quick rounds.</p>
+                <a class="b-explore-btn" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Explore</a>
+            </div>
+            <div class="b-card">
+                <h3>Instant Play Entertainment Games</h3>
+                <p>Enjoy quick-play games that are perfect for short sessions, offering easy navigation.</p>
+                <a class="b-explore-btn" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Explore</a>
+            </div>
+            <div class="b-card">
+                <h3>Slots & Casino Style Games</h3>
+                <p>Discover interactive slot and casino-style games with engaging layouts and smooth controls.</p>
+                <a class="b-explore-btn" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Explore</a>
+            </div>
+            <div class="b-card">
+                <h3>Popular & Trending Games</h3>
+                <p>Access some of the most played and trending games on YaarWin Game, ideal for quick entertainment.</p>
+                <a class="b-explore-btn" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Explore</a>
+            </div>
+        </div>
+
+        <div class="b-heading-bar">How to Deposit Money in YaarWin Game</div>
+        <p>Adding funds to your wallet is completely secure and instant. You can choose any payment interface like UPI, PhonePe, or Paytm QR.</p>
+        
+        <img alt="How to Deposit" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150796-1.jpg?w=539" />
+        
+        <div class="b-heading-bar">Steps to Add Balance</div>
+        <ul>
+            <li>Open the Yaar Win app or website and log in.</li>
+            <li>Go to the Wallet or Recharge section from the main dashboard.</li>
+            <li>Tap on the Deposit option.</li>
+            <li>Enter the amount you want to add to your wallet.</li>
+            <li>Select a preferred payment method such as UPI, QR Code, or digital wallet.</li>
+            <li>Confirm the payment and follow the on-screen instructions.</li>
+        </ul>
+
+        <img alt="Step to Add Balance" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150797.jpg?w=540" />
+
+        <div class="b-heading-bar">How to Add Bank Account in YaarWin Game</div>
+        <p>Linking your bank account on YaarWin Game is simple and helps you manage your money transfers smoothly.</p>
+        
+        <img alt="How to Add Bank Account" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150798.jpg?w=516" />
+
+        <div class="b-heading-bar">Important Notice & Responsibility</div>
+        <p><strong>YaarWin Game</strong> offers a smooth and user-friendly online gaming experience with a wide range of popular games like Wingo, K3, 5D, Slots, and Aviator. From quick registration and easy login to fast deposits and secure withdrawals, the platform is designed to keep everything simple and efficient for users.</p>
+        <p>👉 <strong>Always remember to play responsibly, manage your budget wisely, and enjoy the platform for entertainment purposes.</strong></p>
+
+        <div class="b-rating-box">
+            <h3>How useful was this post?</h3>
+            <p>Click on a star to rate it!</p>
+            <div class="b-stars">★★★★★</div>
+            <p>Average rating 4.9 / 5. Vote count: 1132675</p>
+        </div>
+    </div>
+
+    <div class="b-footer">
+        © 2026 YAARWIN. ALL RIGHTS RESERVED. | PLAY · WIN · EARN
+    </div>
+
+</div>
+            color: #333333;
+            border-collapse: collapse;
+            overflow: hidden;
+            font-size: 14px;
+        }
+        .b-table th, .b-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #dddddd;
+        }
+        .b-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .b-table td:first-child {
+            font-weight: bold;
+            background-color: #fafafa;
+            width: 45%;
+        }
+        /* Responsive Images Fix */
+        .b-screenshot {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            margin: 15px auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+        }
+        /* Grid Layout for Desktop and Stack for Mobile */
+        .b-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+            width: 100%;
+        }
+        @media(max-width: 600px) {
+            .b-grid {
+                grid-template-columns: 1fr;
+            }
+            .b-logo-text { font-size: 32px; }
+            .b-page-content h1 { font-size: 24px; }
+            .b-page-content h2, .b-page-content h3 { font-size: 18px; }
+        }
+        .b-card {
+            background-color: #0f2a1b;
+            border: 1px solid rgba(0, 200, 83, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .b-card h3 {
+            margin-top: 0 !important;
+            color: #00c853 !important;
+            font-size: 16px !important;
+        }
+        .b-explore-btn {
+            background-color: #00c853;
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .b-rating-box {
+            text-align: center;
+            background-color: #0b1f13;
+            padding: 20px 15px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 1px solid rgba(0, 200, 83, 0.1);
+            width: 100%;
+        }
+        .b-stars {
+            color: #ffca28;
+            font-size: 26px;
+            margin: 10px 0;
+        }
+        .b-footer {
+            background-color: #000000;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 12px;
+            color: #aaaaaa;
+            border-top: 2px solid #00c853;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        ol, ul {
+            padding-left: 20px;
+            font-size: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+
+    <div class="b-nav-header">
+        <div class="b-nav-logo"><span>Yaar</span>Win✦</div>
+        <div class="b-nav-icon">
+            <div class="b-line"></div>
+            <div class="b-line"></div>
+            <div class="b-line"></div>
+        </div>
+    </div>
+
+    <div class="b-page-content">
+        <h1>YaarWin Game</h1>
+        <p><strong>YaarWin Game is a secure online gaming platform</strong> where users can explore a variety of popular games such as Wingo, K3, 5D, Poker, Slots, and Aviator, and <strong>play to earn exciting real rewards through skill-based gameplay.</strong></p>
+
+        <a class="b-btn-download" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Yaar Win Game App</a>
+
+        <div class="b-logo-section">
+            <div class="b-logo-text"><span>Yaar</span>Win✦</div>
+            <a href="https://yaarwin.app/#/register?invitationCode=14824427776" style="background:#00c853; color:#ffffff; padding:8px 18px; border-radius:20px; text-decoration:none; font-weight:bold; display:inline-block; font-size:14px;" target="_blank">Register Download</a>
+        </div>
+
+        <div class="b-table-container">
+            <table class="b-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>App Name</td><td>Yaar Win</td></tr>
+                    <tr><td>Latest Version</td><td>1.5</td></tr>
+                    <tr><td>Platform Type</td><td>Color Prediction, Jili, Limbo, and Aviator</td></tr>
+                    <tr><td>App Size</td><td>12MB</td></tr>
+                    <tr><td>YaarWin Official Website</td><td>yaarwin.game</td></tr>
+                    <tr><td>YaarWin Invite Code</td><td><strong>14824427776</strong></td></tr>
+                    <tr><td>Welcome Bonus</td><td>Up to ₹100</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="b-heading-bar">Why Choose Yaar Game?</div>
+        <p>YaarWin is a modern and fast-growing online gaming platform that offers a wide variety of prediction-based and interactive games such as Wingo, K3, 5D, Slots, Plinko, Limbo, and Aviator.</p>
+        
+        <img alt="Why Choose Yaar Win" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150795-1.jpg?w=527" />
+
+        <div class="b-heading-bar">How Yaar Win Platform Works</div>
+        <p>Getting started on Yaar Game is simple and quick. Follow these steps:</p>
+        <ol>
+            <li>Create your account using your mobile number.</li>
+            <li>Complete verification through OTP confirmation.</li>
+            <li>Add funds to your wallet securely.</li>
+            <li>Choose from popular games like Colour Prediction, WinGo, K3, 5D, Slots, Rummy, or Aviator.</li>
+            <li>Place your entry before each round begins.</li>
+            <li>Game results are generated automatically by the system.</li>
+            <li>Your winnings are credited instantly to your wallet.</li>
+            <li>Withdraw your earnings quickly after completing the required conditions.</li>
+        </ol>
+
+        <div class="b-heading-bar">How to Register on Yaar Win Club (Easy Steps)</div>
+        <p>Follow these details to successfully register your phone on the official page:</p>
+        
+        <img alt="How to Register" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150804-1.jpg?w=489" />
+
+        <ul>
+            <li>Visit the official Yaar Win registration page using your mobile or desktop browser.</li>
+            <li>Enter your active mobile number to begin the signup process.</li>
+            <li>Create a strong and secure password for your account.</li>
+            <li>Complete OTP verification sent to your registered mobile number.</li>
+            <li>Enter the referral or invite code <strong>14824427776</strong> to unlock bonus benefits.</li>
+            <li>Finish the registration and start exploring games on Yaar Win.</li>
+        </ul>
+
+        <div class="b-heading-bar">YaarWin Game Login – How to Sign In</div>
+        <p>Logging into YaarWin Game is quick and hassle-free. If you already have an account, follow these simple steps to access your dashboard:</p>
+        
+        <img alt="How to Signup" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150794-1.jpg?w=549" />
+
+        <div class="b-heading-bar">🕹️ Game Categories on YaarWin Game</div>
+        <div class="b-grid">
+            <div class="b-card">
+                <h3>Colour Prediction & Lottery Games</h3>
+                <p>Explore fast-result prediction and lottery-style games designed for users who enjoy quick rounds.</p>
+                <a class="b-explore-btn" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Explore</a>
+            </div>
+            <div class="b-card">
+                <h3>Instant Play Entertainment Games</h3>
+                <p>Enjoy quick-play games that are perfect for short sessions, offering easy navigation.</p>
+                <a class="b-explore-btn" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Explore</a>
+            </div>
+            <div class="b-card">
+                <h3>Slots & Casino Style Games</h3>
+                <p>Discover interactive slot and casino-style games with engaging layouts and smooth controls.</p>
+                <a class="b-explore-btn" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Explore</a>
+            </div>
+            <div class="b-card">
+                <h3>Popular & Trending Games</h3>
+                <p>Access some of the most played and trending games on YaarWin Game, ideal for quick entertainment.</p>
+                <a class="b-explore-btn" href="https://yaarwin.app/#/register?invitationCode=14824427776" target="_blank">Explore</a>
+            </div>
+        </div>
+
+        <div class="b-heading-bar">How to Deposit Money in YaarWin Game</div>
+        <p>Adding funds to your wallet is completely secure and instant. You can choose any payment interface like UPI, PhonePe, or Paytm QR.</p>
+        
+        <img alt="How to Deposit" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150796-1.jpg?w=539" />
+        
+        <div class="b-heading-bar">Steps to Add Balance</div>
+        <ul>
+            <li>Open the Yaar Win app or website and log in.</li>
+            <li>Go to the Wallet or Recharge section from the main dashboard.</li>
+            <li>Tap on the Deposit option.</li>
+            <li>Enter the amount you want to add to your wallet.</li>
+            <li>Select a preferred payment method such as UPI, QR Code, or digital wallet.</li>
+            <li>Confirm the payment and follow the on-screen instructions.</li>
+        </ul>
+
+        <img alt="Step to Add Balance" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150797.jpg?w=540" />
+
+        <div class="b-heading-bar">How to Add Bank Account in YaarWin Game</div>
+        <p>Linking your bank account on YaarWin Game is simple and helps you manage your money transfers smoothly.</p>
+        
+        <img alt="How to Add Bank Account" class="b-screenshot" src="https://aisb5131cfccdistinguishedpeach.wordpress.com/wp-content/uploads/2026/06/150798.jpg?w=516" />
+
+        <div class="b-heading-bar">Important Notice & Responsibility</div>
+        <p><strong>YaarWin Game</strong> offers a smooth and user-friendly online gaming experience with a wide range of popular games like Wingo, K3, 5D, Slots, and Aviator. From quick registration and easy login to fast deposits and secure withdrawals, the platform is designed to keep everything simple and efficient for users.</p>
+        <p>👉 <strong>Always remember to play responsibly, manage your budget wisely, and enjoy the platform for entertainment purposes.</strong></p>
+
+        <div class="b-rating-box">
+            <h3>How useful was this post?</h3>
+            <p>Click on a star to rate it!</p>
+            <div class="b-stars">★★★★★</div>
+            <p>Average rating 4.9 / 5. Vote count: 1132675</p>
+        </div>
+    </div>
+
+    <div class="b-footer">
+        © 2026 YAARWIN. ALL RIGHTS RESERVED. | PLAY · WIN · EARN
+    </div>
+
+</div>
+
